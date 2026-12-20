@@ -179,7 +179,59 @@ export function QuestArt() {
   );
 }
 
+export function BladeArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ab-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a1630" />
+          <stop offset=".55" stopColor="#a8452e" />
+          <stop offset="1" stopColor="#f0a35a" />
+        </linearGradient>
+        <radialGradient id="ab-sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stopColor="#fff2c8" />
+          <stop offset=".4" stopColor="#ffb35a" stopOpacity=".9" />
+          <stop offset="1" stopColor="#ff7a2a" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="ab-blade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#9aa3b5" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="200" fill="url(#ab-sky)" />
+      <circle cx="210" cy="128" r="70" fill="url(#ab-sun)" />
+      <path d="M0 140 L40 120 L70 132 L110 112 L150 130 L200 116 L250 132 L290 118 L320 126 V200 H0Z" fill="#4a2a32" />
+      <g fill="#1d1016">
+        <rect x="26" y="70" width="16" height="96" />
+        <rect x="22" y="64" width="24" height="8" />
+        <rect x="268" y="96" width="16" height="70" />
+        <rect x="250" y="150" width="70" height="20" />
+        <rect x="0" y="150" width="90" height="20" />
+      </g>
+      <rect y="160" width="320" height="40" fill="#2a1a18" />
+      <g className="float" style={{ animationDelay: '.2s' }}>
+        <g transform="translate(150 70)">
+          <path d="M-14 22 Q-16 8 -6 4 L6 4 Q16 8 14 22 L18 60 L-18 60 Z" fill="#14090c" />
+          <path d="M-8 -6 Q-8 -18 0 -18 Q8 -18 8 -6 L8 6 L-8 6 Z" fill="#14090c" />
+          <rect x="-6" y="-6" width="12" height="2" fill="#ff8a3c" />
+          <path d="M-10 60 L-12 92 L-4 92 L-2 62 M10 60 L12 92 L4 92 L2 62" fill="#14090c" />
+          <path d="M-18 14 Q-30 30 -26 46 L-18 44 Q-22 30 -12 22 Z" fill="#14090c" />
+          <path d="M-36 26 L-20 26 L-20 50 Q-28 58 -36 50 Z" fill="#3a1414" stroke="#c9a24a" strokeWidth="2" />
+          <path d="M14 16 L34 0" stroke="#14090c" strokeWidth="7" strokeLinecap="round" />
+          <path d="M30 4 L88 -52" stroke="url(#ab-blade)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M26 -2 L38 10" stroke="#c9a24a" strokeWidth="3" />
+        </g>
+      </g>
+      <path d="M260 40 Q300 60 318 20" stroke="#ffd9a0" strokeOpacity=".7" strokeWidth="2" fill="none" />
+      <g fill="#ffb35a">
+        <circle cx="90" cy="120" r="1.5" /><circle cx="110" cy="96" r="1" /><circle cx="230" cy="80" r="1.5" /><circle cx="250" cy="60" r="1" /><circle cx="60" cy="90" r="1" />
+      </g>
+    </svg>
+  );
+}
+
 export const ART = {
+  'ashen-blade': BladeArt,
   'balloon-pop': BalloonArt,
   'shape-match': ShapeArt,
   'neon-racer': RacerArt,

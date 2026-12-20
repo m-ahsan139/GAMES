@@ -42,6 +42,16 @@ export const GAMES = [
     Component: lazy(() => import('./HillRider.jsx')),
   },
   {
+    slug: 'ashen-blade',
+    title: 'Ashen Blade',
+    tagline: 'A 3D sword fight in a ruined courtyard at sunset. Block, parry, roll and survive five waves, then defeat the Ashen King.',
+    group: 'arcade',
+    age: '3D · Combat',
+    controls: 'Mouse · Touch',
+    accent: '#ff8a3c',
+    Component: lazy(() => import('./AshenBlade.jsx')),
+  },
+  {
     slug: 'sword-quest',
     title: 'Sword Quest',
     tagline: 'Explore a small open world. Help the villagers with four quests and defeat the Goblin King.',

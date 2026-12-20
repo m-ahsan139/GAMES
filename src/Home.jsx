@@ -58,10 +58,10 @@ export default function Home() {
           <span>Play Arcade</span>
         </div>
         <h1>
-          Five games. <em>No downloads.</em>
+          Six games. <em>No downloads.</em>
         </h1>
         <p className="hero-sub">
-          Race a car or a dirt bike, go on a sword quest, or hand the phone to a little one.
+          Fight in 3D, race a car or a dirt bike, go on a sword quest, or hand the phone to a little one.
           Everything runs in your browser, on a computer or a phone.
         </p>
       </header>

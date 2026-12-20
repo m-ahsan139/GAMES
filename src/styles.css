@@ -302,3 +302,51 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sq-dialog b { font-family: var(--display); font-size: 20px; color: #b0503a; }
 .sq-dialog span { font-size: 17px; line-height: 1.4; font-weight: 500; }
 .sq-dialog em { position: absolute; right: 16px; bottom: 8px; font-style: normal; font-weight: 700; font-size: 13px; color: #8a6a4a; animation: pulse .8s infinite alternate; }
+
+/* ---------- Ashen Blade (3D) ---------- */
+.ab-host { position: absolute; inset: 0; }
+.ab-host canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.ab-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.ab-ebar { position: absolute; left: 0; top: 0; width: 64px; height: 6px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; }
+.ab-ebar i { display: block; height: 100%; background: linear-gradient(90deg, #b3121a, #ff5a3a); transition: width .15s; }
+.ab-reticle { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border: 2px solid rgba(255,220,160,.9); border-radius: 50%; box-shadow: 0 0 12px rgba(255,160,60,.8); display: none; }
+.ab-reticle::after { content: ''; position: absolute; inset: 9px; background: #ffd9a0; border-radius: 50%; }
+.ab-hud { position: absolute; top: 12px; left: 14px; right: 14px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.ab-bars { display: flex; flex-direction: column; gap: 6px; width: min(320px, 46vw); }
+.ab-bar { position: relative; height: 14px; background: rgba(10,6,4,.65); border: 1px solid rgba(255,220,180,.25); border-radius: 3px; overflow: hidden; }
+.ab-bar i { position: absolute; inset: 0 auto 0 0; transition: width .12s; }
+.ab-bar.hp i { background: linear-gradient(180deg, #e0413a, #8a1414); box-shadow: 0 0 10px rgba(255,60,40,.6); }
+.ab-bar.st { height: 9px; }
+.ab-bar.st i { background: linear-gradient(180deg, #d6c068, #7a6a22); }
+.ab-bar span { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); font-size: 9px; letter-spacing: 2px; font-weight: 700; color: rgba(255,255,255,.75); }
+.ab-bar.st span { display: none; }
+.ab-wave { text-align: right; font-family: 'Cinzel', Georgia, serif; color: #f2e2c4; text-shadow: 0 2px 6px #000; line-height: 1.05; }
+.ab-wave small { display: block; font-size: 11px; letter-spacing: 3px; font-family: var(--ui); font-weight: 700; opacity: .85; }
+.ab-wave b { font-size: 30px; }
+.ab-boss { position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(620px, 80vw); z-index: 2; pointer-events: none; text-align: center; font-family: Georgia, serif; color: #f6e0b0; letter-spacing: 3px; text-shadow: 0 2px 8px #000; font-size: 18px; }
+.ab-boss div { margin-top: 6px; height: 10px; background: rgba(0,0,0,.7); border: 1px solid rgba(240,200,120,.6); }
+.ab-boss i { display: block; height: 100%; background: linear-gradient(90deg, #7a0e0e, #d9481e); transition: width .2s; }
+.ab-help { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; gap: 14px; pointer-events: none; font-size: 12px; color: rgba(255,240,220,.75); text-shadow: 0 1px 3px #000; white-space: nowrap; }
+.ab-help kbd { background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.25); border-radius: 4px; padding: 1px 5px; font-family: var(--ui); font-size: 11px; }
+.ab-banner { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(40px, 8vw, 92px); color: #f7e4bd; letter-spacing: 8px; text-transform: uppercase; text-shadow: 0 0 30px rgba(255,120,40,.7), 0 4px 10px #000; animation: abBanner 2.2s both; }
+@keyframes abBanner { from { opacity: 0; letter-spacing: 30px; } 20% { opacity: 1; letter-spacing: 8px; } 80% { opacity: 1; } to { opacity: 0; } }
+.ab-toast { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); z-index: 3; pointer-events: none; font-family: Georgia, serif; font-size: clamp(22px, 3.5vw, 34px); color: #ffe3a6; letter-spacing: 3px; text-shadow: 0 0 18px rgba(255,140,40,.9), 0 2px 6px #000; animation: toast 1.1s both; white-space: nowrap; }
+.ab-loading { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 14px; color: #f2e2c4; background: radial-gradient(circle at 50% 60%, #3a1a10, #07040a); font-family: Georgia, serif; letter-spacing: 2px; }
+.ab-loading .loading-dot { background: #ff8a3c; }
+.ab-menu { background: linear-gradient(90deg, rgba(5,3,10,.75), rgba(5,3,10,.1)); place-items: center start; padding-left: clamp(16px, 6vw, 90px); backdrop-filter: none; }
+.ab-menu .overlay-card { background: rgba(14,9,8,.82); border-color: rgba(255,170,90,.25); text-align: left; }
+.ab-menu h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 46px; letter-spacing: 2px; color: #ffb26a; font-weight: 700; }
+.ab-menu .keys { margin-left: 0; }
+.ab-tip { font-size: 13px !important; border-left: 3px solid #ff8a3c; padding-left: 10px; }
+.ab-touch { align-items: flex-end; }
+.ab-tbtns { pointer-events: auto; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; gap: 10px; align-items: end; justify-items: center; }
+.ab-tbtns .ab-lock { grid-column: 1; grid-row: 1; }
+.ab-tbtns .ab-dodge { grid-column: 2; grid-row: 1; }
+.ab-tbtns .ab-block { grid-column: 1; grid-row: 2; }
+.ab-tbtns .ab-attack { grid-column: 2; grid-row: 2; font-size: 30px; }
+@media (pointer: coarse) { .ab-boss { bottom: auto; top: 70px; } }
+@media (max-height: 520px) {
+  .ab-menu .keys, .ab-menu .ab-tip { display: none; }
+  .ab-menu h2 { font-size: 32px; }
+  .ab-menu .overlay-card { padding: 16px 18px; }
+}
