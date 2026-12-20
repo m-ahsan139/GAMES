@@ -1,0 +1,188 @@
+// Hand-drawn SVG covers for the game cards.
+
+function Balloon({ x, y, color, s = 1, d = 0 }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+     <g className="float" style={{ animationDelay: `${d}s` }}>
+      <path d="M0 40 C -4 60, 6 70, 0 92" stroke="#fff" strokeOpacity=".8" strokeWidth="1.5" fill="none" />
+      <ellipse cx="0" cy="0" rx="26" ry="32" fill={color} />
+      <path d="M-5 31 L5 31 L0 39 Z" fill={color} />
+      <ellipse cx="-9" cy="-12" rx="6" ry="10" fill="#fff" opacity=".45" transform="rotate(-20 -9 -12)" />
+     </g>
+    </g>
+  );
+}
+
+export function BalloonArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bp-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7fd3ff" />
+          <stop offset="1" stopColor="#c8f0ff" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="200" fill="url(#bp-sky)" />
+      <circle cx="270" cy="40" r="24" fill="#ffe066" />
+      <g fill="#fff" opacity=".9">
+        <ellipse cx="60" cy="40" rx="30" ry="12" />
+        <ellipse cx="82" cy="32" rx="20" ry="12" />
+        <ellipse cx="200" cy="60" rx="26" ry="9" />
+      </g>
+      <path d="M0 175 Q80 150 160 172 T320 165 V200 H0Z" fill="#7ed957" />
+      <path d="M0 188 Q90 170 180 186 T320 182 V200 H0Z" fill="#5cc23d" />
+      <Balloon x={70} y={95} color="#ff4d6d" d={0} />
+      <Balloon x={135} y={70} color="#ffd23f" s={1.1} d={0.6} />
+      <Balloon x={200} y={100} color="#4d96ff" d={1.2} />
+      <Balloon x={258} y={115} color="#9b5de5" s={0.85} d={0.3} />
+    </svg>
+  );
+}
+
+export function ShapeArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <rect width="320" height="200" fill="#ffe8a3" />
+      <rect x="20" y="20" width="280" height="80" rx="20" fill="#e2b45e" />
+      <rect x="20" y="20" width="280" height="80" rx="20" fill="none" stroke="#c9923a" strokeWidth="4" />
+      <circle cx="80" cy="60" r="24" fill="#9c6b22" opacity=".55" />
+      <rect x="138" y="38" width="44" height="44" rx="6" fill="#9c6b22" opacity=".55" />
+      <path d="M240 34 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3z" fill="#9c6b22" opacity=".55" />
+      <g className="float" style={{ animationDelay: '0.2s' }}>
+        <circle cx="70" cy="150" r="24" fill="#ff5d8f" stroke="#fff" strokeWidth="4" />
+      </g>
+      <g className="float" style={{ animationDelay: '0.9s' }}>
+        <rect x="140" y="126" width="44" height="44" rx="6" fill="#3fc5ff" stroke="#fff" strokeWidth="4" />
+      </g>
+      <g className="float" style={{ animationDelay: '0.5s' }}>
+        <path d="M250 122 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3z" fill="#ffd23f" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+      </g>
+      <path d="M100 122 q20 -30 40 -12" stroke="#5a3a10" strokeWidth="3" fill="none" strokeDasharray="5 6" />
+    </svg>
+  );
+}
+
+export function RacerArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="nr-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1a0b3d" />
+          <stop offset=".6" stopColor="#7a1c7a" />
+          <stop offset="1" stopColor="#ff6a3d" />
+        </linearGradient>
+        <linearGradient id="nr-sun" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe66d" />
+          <stop offset="1" stopColor="#ff3d9a" />
+        </linearGradient>
+        <clipPath id="nr-sunclip"><circle cx="160" cy="92" r="46" /></clipPath>
+      </defs>
+      <rect width="320" height="200" fill="url(#nr-sky)" />
+      <g clipPath="url(#nr-sunclip)">
+        <rect x="100" y="40" width="120" height="100" fill="url(#nr-sun)" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <rect key={i} x="100" y={96 + i * 9} width="120" height={2 + i} fill="#7a1c7a" />
+        ))}
+      </g>
+      <path d="M0 118 L40 96 L70 110 L110 88 L150 118 Z M170 118 L210 92 L245 108 L280 86 L320 104 V118Z" fill="#2a0f4f" />
+      <rect y="118" width="320" height="82" fill="#140827" />
+      <g stroke="#ff4fd8" strokeOpacity=".5" strokeWidth="1">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <line key={i} x1="0" y1={124 + i * i * 2.6} x2="320" y2={124 + i * i * 2.6} />
+        ))}
+      </g>
+      <path d="M150 118 L170 118 L300 200 L20 200 Z" fill="#241240" />
+      <path d="M150 118 L20 200" stroke="#3ee0ff" strokeWidth="3" />
+      <path d="M170 118 L300 200" stroke="#3ee0ff" strokeWidth="3" />
+      <path d="M160 122 L160 132 M160 145 L160 162 M160 178 L160 200" stroke="#fff" strokeWidth="3" />
+      <g transform="translate(160 178)">
+        <rect x="-34" y="-16" width="68" height="22" rx="6" fill="#ff2e88" />
+        <path d="M-24 -16 L-16 -30 H16 L24 -16Z" fill="#2b1b4d" />
+        <rect x="-30" y="-8" width="14" height="5" rx="2" fill="#ffd1e8" />
+        <rect x="16" y="-8" width="14" height="5" rx="2" fill="#ffd1e8" />
+        <rect x="-34" y="4" width="12" height="8" rx="2" fill="#111" />
+        <rect x="22" y="4" width="12" height="8" rx="2" fill="#111" />
+      </g>
+    </svg>
+  );
+}
+
+export function RiderArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="hr-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffb85c" />
+          <stop offset="1" stopColor="#ffe3a8" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="200" fill="url(#hr-sky)" />
+      <circle cx="250" cy="60" r="28" fill="#fff3c4" />
+      <path d="M0 120 Q60 70 130 110 T260 95 T320 110 V200 H0Z" fill="#e08b4c" opacity=".6" />
+      <path d="M0 150 Q70 100 150 150 Q220 190 320 120 V200 H0Z" fill="#7a4a2a" />
+      <path d="M0 150 Q70 100 150 150 Q220 190 320 120" stroke="#6bbf3a" strokeWidth="6" fill="none" />
+      <g transform="translate(110 112) rotate(-22)">
+        <circle cx="-22" cy="12" r="12" fill="#222" stroke="#555" strokeWidth="3" />
+        <circle cx="24" cy="12" r="12" fill="#222" stroke="#555" strokeWidth="3" />
+        <path d="M-22 12 L-4 -2 L16 -2 L24 12" stroke="#ff7a1a" strokeWidth="5" fill="none" strokeLinejoin="round" />
+        <path d="M-10 -4 L14 -4 L18 -10 L-6 -10Z" fill="#ff7a1a" />
+        <path d="M0 -8 L-4 -24 L10 -30" stroke="#2d6cdf" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <circle cx="-4" cy="-34" r="7" fill="#ff3d3d" />
+        <path d="M-4 -22 L14 -10" stroke="#2d6cdf" strokeWidth="4" strokeLinecap="round" />
+      </g>
+      <g fill="#ffd23f" stroke="#b8860b" strokeWidth="2">
+        <circle cx="200" cy="110" r="7" className="float" />
+        <circle cx="225" cy="100" r="7" className="float" style={{ animationDelay: '.3s' }} />
+        <circle cx="250" cy="92" r="7" className="float" style={{ animationDelay: '.6s' }} />
+      </g>
+    </svg>
+  );
+}
+
+export function QuestArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <rect width="320" height="200" fill="#4f9d3a" />
+      <g opacity=".35" fill="#2f6d22">
+        {[...Array(18)].map((_, i) => (
+          <circle key={i} cx={(i * 53) % 320} cy={(i * 37) % 200} r={4 + (i % 3) * 2} />
+        ))}
+      </g>
+      <path d="M-10 150 Q80 120 150 160 T330 140" stroke="#d9b779" strokeWidth="26" fill="none" />
+      <path d="M200 -10 Q230 60 300 80 T340 130" stroke="#3aa0e6" strokeWidth="22" fill="none" />
+      <g>
+        <ellipse cx="40" cy="58" rx="24" ry="8" fill="#000" opacity=".2" />
+        <circle cx="40" cy="40" r="24" fill="#2d7a2a" />
+        <circle cx="32" cy="32" r="10" fill="#3f9e38" />
+        <ellipse cx="270" cy="185" rx="22" ry="7" fill="#000" opacity=".2" />
+        <circle cx="270" cy="168" r="22" fill="#2d7a2a" />
+      </g>
+      <g transform="translate(130 100)">
+        <ellipse cx="0" cy="26" rx="16" ry="5" fill="#000" opacity=".25" />
+        <rect x="-11" y="-2" width="22" height="24" rx="6" fill="#3b6fe0" />
+        <circle cx="0" cy="-10" r="12" fill="#ffd9b0" />
+        <path d="M-12 -12 Q0 -28 12 -12 Z" fill="#6b3a1e" />
+        <g transform="rotate(-35)">
+          <rect x="14" y="-3" width="40" height="6" rx="2" fill="#e8f1ff" />
+          <rect x="10" y="-7" width="5" height="14" rx="2" fill="#c9a227" />
+        </g>
+        <path d="M30 -40 A50 50 0 0 1 58 10" stroke="#fff" strokeWidth="4" fill="none" opacity=".8" strokeLinecap="round" />
+      </g>
+      <g transform="translate(210 112)">
+        <ellipse cx="0" cy="16" rx="18" ry="5" fill="#000" opacity=".25" />
+        <path d="M-18 14 Q-18 -14 0 -14 Q18 -14 18 14 Z" fill="#7bd34a" />
+        <circle cx="-6" cy="0" r="3" fill="#123" />
+        <circle cx="6" cy="0" r="3" fill="#123" />
+      </g>
+      <text x="196" y="88" fill="#fff" fontSize="16" fontWeight="800" fontFamily="Baloo 2, sans-serif">-2</text>
+    </svg>
+  );
+}
+
+export const ART = {
+  'balloon-pop': BalloonArt,
+  'shape-match': ShapeArt,
+  'neon-racer': RacerArt,
+  'hill-rider': RiderArt,
+  'sword-quest': QuestArt,
+};
