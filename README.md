@@ -8,6 +8,7 @@ Six browser games built with React + Vite (plus three.js for the 3D game). Every
 | Shape Match | Ages 3–6: drag shapes into their holes | Drag |
 | Neon Racer | Pseudo-3D car racing, 3 laps, traffic, nitro | Arrows/WASD + Shift, or touch buttons |
 | Hill Rider | Physics dirt bike, 3 levels, flips and coins | Arrows/WASD, R to restart, or touch buttons |
+| Cricket Legends | 3D cricket (three.js): 8 international teams with current squads, Test / ODI / T20, stadium crowd noise, commentary | Arrow keys + Space/W/S to bat, meter to bowl, or touch buttons |
 | Ashen Blade | 3D sword combat (three.js): 5 waves + boss, block, parry, roll, lock-on | Mouse + WASD, or touch joystick and buttons |
 | Sword Quest | Top-down open world, 4 quests, boss fight | WASD + Space/J, E talk, Shift/K dash, or joystick |
 
@@ -50,6 +51,7 @@ src/
   lib/audio.js             synthesized sound effects, engine hum, speech
   lib/input.js             keyboard + touch input
   games/                   one file per game (Sword Quest world gen in swordWorld.js)
+  games/cricket/           Cricket Legends: teams, rules engine, stadium, players, crowd audio, 3D match scene
   games/blade/             Ashen Blade 3D: world, knight models + animation, effects, combat
 ```
 

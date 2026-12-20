@@ -42,6 +42,16 @@ export const GAMES = [
     Component: lazy(() => import('./HillRider.jsx')),
   },
   {
+    slug: 'cricket-legends',
+    title: 'Cricket Legends',
+    tagline: '3D cricket with India, Pakistan, England, Australia, NZ, South Africa, West Indies and Zimbabwe. Play Tests, ODIs and T20s with real squads, a full crowd and live commentary.',
+    group: 'arcade',
+    age: '3D · Sport',
+    controls: 'Keys · Touch',
+    accent: '#3fd07a',
+    Component: lazy(() => import('./Cricket.jsx')),
+  },
+  {
     slug: 'ashen-blade',
     title: 'Ashen Blade',
     tagline: 'A 3D sword fight in a ruined courtyard at sunset. Block, parry, roll and survive five waves, then defeat the Ashen King.',

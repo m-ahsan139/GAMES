@@ -350,3 +350,87 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ab-menu h2 { font-size: 32px; }
   .ab-menu .overlay-card { padding: 16px 18px; }
 }
+
+/* ---------- Cricket Legends ---------- */
+.ck-loading { background: radial-gradient(circle at 50% 70%, #0f3a22, #05080d); }
+.ck-badge { display: inline-grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 800; letter-spacing: .5px; text-shadow: 0 1px 2px rgba(0,0,0,.7); border: 2px solid rgba(255,255,255,.7); flex: none; font-family: var(--ui); }
+.ck-menu { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(18px, 5vw, 60px); background: linear-gradient(0deg, rgba(3,8,15,.9), rgba(3,8,15,.1) 60%); }
+.ck-title small { color: #7dffa8; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; font-size: 13px; }
+.ck-title h2 { font-family: var(--display); font-size: clamp(44px, 8vw, 88px); margin: 4px 0; line-height: .95; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+.ck-title p { color: #c8d4e0; margin: 0 0 18px; max-width: 520px; }
+.ck-menu-btns .btn { --accent: #3fd07a; }
+.ck-setup .overlay-card, .ck-result .overlay-card, .ck-panel .overlay-card { width: min(720px, 100%); }
+.ck-setup .overlay-card { text-align: left; }
+.ck-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; font-weight: 700; }
+.ck-teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ck-team { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; border: 2px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); font-weight: 600; font-size: 13px; text-align: left; }
+.ck-team.sel { border-color: #3fd07a; background: rgba(63,208,122,.15); }
+.ck-team.dis { opacity: .3; cursor: not-allowed; }
+.ck-setup .level-pick { justify-content: flex-start; }
+.ck-venue { font-size: 13px !important; }
+.ck-xi { font-size: 12px; color: var(--muted); background: rgba(255,255,255,.04); border-radius: 10px; padding: 8px 10px; margin: 6px 0 10px; line-height: 1.5; }
+.ck-xi b { color: var(--ink); display: block; }
+.ck-coin { width: 110px; height: 110px; margin: 10px auto 14px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 54px; font-weight: 800; color: #5a3a00; background: radial-gradient(circle at 35% 30%, #fff3b0, #e0b030 55%, #9a7010); box-shadow: 0 8px 30px rgba(255,200,60,.35); }
+.ck-coin.flip { animation: coinflip 1s ease-out; }
+@keyframes coinflip { from { transform: rotateY(0) translateY(0); } 50% { transform: rotateY(900deg) translateY(-40px); } to { transform: rotateY(1800deg) translateY(0); } }
+.ck-score { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: linear-gradient(90deg, rgba(4,20,12,.88), rgba(4,12,24,.8)); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 8px 12px; pointer-events: none; backdrop-filter: blur(6px); font-size: 13px; }
+.ck-score-main { display: flex; align-items: center; gap: 10px; }
+.ck-score-main b { font-family: var(--display); font-size: 24px; line-height: 1; display: block; }
+.ck-score-main small { color: var(--muted); }
+.ck-score-info { display: flex; flex-direction: column; gap: 2px; }
+.ck-need { color: #ffd23f; font-weight: 700; }
+.ck-dim { color: var(--muted); }
+.ck-free { background: #ff4fd8; color: #fff; font-weight: 800; padding: 1px 8px; border-radius: 6px; align-self: flex-start; animation: pulse .6s infinite alternate; }
+.ck-players { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 180px; }
+.ck-bowler { color: #9fd8ff; }
+.ck-over { display: flex; gap: 4px; }
+.ck-over i { font-style: normal; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.12); font-weight: 700; font-size: 12px; }
+.ck-over i.four { background: #1d5fd0; } .ck-over i.six { background: #8a2be2; } .ck-over i.w { background: #d7262e; } .ck-over i.ex { background: #b07a10; }
+.ck-side { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+.ck-side button { border: 1px solid rgba(255,255,255,.18); background: rgba(5,10,20,.7); border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; backdrop-filter: blur(4px); }
+.ck-side button:disabled { opacity: .35; }
+.ck-comm { position: absolute; left: 12px; bottom: 110px; z-index: 2; max-width: min(520px, 70vw); pointer-events: none; display: flex; flex-direction: column; gap: 4px; }
+.ck-comm div { background: rgba(5,10,20,.72); border-left: 3px solid #3fd07a; padding: 5px 10px; border-radius: 6px; font-size: 13px; animation: fade .3s; }
+.ck-comm div:first-child:not(:last-child) { opacity: .6; }
+.ck-batctl, .ck-bowlctl { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 10px; padding-bottom: env(safe-area-inset-bottom); }
+.ck-hint { font-size: 12px; color: rgba(255,255,255,.85); background: rgba(5,10,20,.65); padding: 5px 12px; border-radius: 999px; }
+.ck-hint kbd { background: rgba(255,255,255,.15); border-radius: 4px; padding: 0 5px; font-family: var(--ui); }
+.ck-dirs, .ck-shots, .ck-deliv { display: flex; gap: 6px; }
+.ck-dirs button, .ck-deliv button { border: 2px solid rgba(255,255,255,.25); background: rgba(5,10,20,.7); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 12px; touch-action: none; }
+.ck-dirs button.sel, .ck-deliv button.sel { border-color: #ffd23f; background: rgba(255,210,63,.25); }
+.ck-shots button { width: 96px; height: 58px; border-radius: 14px; border: 2px solid rgba(255,255,255,.35); background: rgba(5,10,20,.72); font-weight: 800; font-size: 14px; touch-action: none; }
+.ck-shots button.main { background: #3fd07a; color: #04180c; border-color: #3fd07a; width: 120px; }
+.ck-shots button:active { transform: scale(.94); }
+.ck-meter { position: relative; width: min(340px, 80vw); height: 16px; border-radius: 8px; background: linear-gradient(90deg, #d7262e, #ffb23f 30%, #3fd07a 45%, #3fd07a 55%, #ffb23f 70%, #d7262e); border: 2px solid rgba(255,255,255,.6); }
+.ck-meter i { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 8px #fff; left: 50%; border-radius: 2px; }
+.ck-bowlbtn { --accent: #ffd23f; min-width: 150px; }
+.ck-skip { position: absolute; right: 12px; bottom: 14px; z-index: 3; border: 0; background: rgba(5,10,20,.75); border-radius: 999px; padding: 8px 14px; font-weight: 700; }
+.ck-toast { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); z-index: 3; pointer-events: none; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 96px); color: #fff; -webkit-text-stroke: 5px #0b3d22; paint-order: stroke fill; text-shadow: 0 8px 30px rgba(0,0,0,.5); animation: toast 1.5s both; white-space: nowrap; }
+.ck-timing { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); z-index: 3; pointer-events: none; font-weight: 800; font-size: 20px; padding: 4px 14px; border-radius: 999px; background: rgba(0,0,0,.6); animation: toast 1.2s both; }
+.ck-timing.t-perfect { color: #7dff8a; } .ck-timing.t-good { color: #c8ff7d; } .ck-timing.t-early, .ck-timing.t-late { color: #ffd23f; } .ck-timing.t-very, .ck-timing.t-missed, .ck-timing.t-edged, .ck-timing.t-skied { color: #ff6a5a; }
+.ck-picklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin: 10px 0; }
+.ck-picklist button { text-align: left; border: 2px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 10px; }
+.ck-picklist button.sug { border-color: #3fd07a; }
+.ck-picklist small { display: block; color: var(--muted); font-size: 11px; }
+.ck-pick .overlay-card { width: min(640px, 100%); }
+.ck-card { text-align: left; max-height: 52vh; overflow: auto; margin: 8px 0; }
+.ck-inn { margin-bottom: 14px; }
+.ck-inn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.ck-inn-head span { margin-left: auto; font-family: var(--display); font-size: 20px; }
+.ck-card table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ck-card td { padding: 3px 4px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.ck-num { text-align: right; width: 36px; }
+.ck-bowl { margin-top: 6px; }
+.ck-rules { text-align: left; max-height: 56vh; overflow: auto; font-size: 14px; line-height: 1.55; }
+.ck-rules h3 { font-family: var(--display); color: #3fd07a; margin: 12px 0 2px; font-size: 20px; }
+.ck-rules p { color: var(--ink) !important; opacity: .88; }
+.ck-rules kbd { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 4px; padding: 0 5px; font-family: var(--ui); font-size: 12px; }
+@media (max-width: 700px) {
+  .ck-teams { grid-template-columns: repeat(2, 1fr); }
+  .ck-score { font-size: 11px; padding: 6px 8px; gap: 4px 10px; }
+  .ck-score-main b { font-size: 19px; }
+  .ck-side { top: auto; bottom: 150px; transform: none; }
+  .ck-side button { padding: 5px 8px; font-size: 11px; }
+  .ck-comm { bottom: 150px; max-width: 62vw; }
+  .ck-comm div { font-size: 11px; }
+}

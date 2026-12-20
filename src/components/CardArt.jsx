@@ -230,7 +230,45 @@ export function BladeArt() {
   );
 }
 
+export function CricketArt() {
+  return (
+    <svg viewBox="0 0 320 200" className="card-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#06122a" /><stop offset="1" stopColor="#1b3a6a" /></linearGradient>
+        <radialGradient id="ck-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#ffffff" stopOpacity=".9" /><stop offset="1" stopColor="#ffffff" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width="320" height="200" fill="url(#ck-sky)" />
+      {[40, 280].map((x) => (
+        <g key={x}>
+          <rect x={x - 2} y="20" width="4" height="80" fill="#5a6070" />
+          <rect x={x - 14} y="14" width="28" height="12" fill="#e8eef8" />
+          <circle cx={x} cy="20" r="34" fill="url(#ck-glow)" />
+        </g>
+      ))}
+      <path d="M0 100 Q160 70 320 100 V125 H0Z" fill="#232838" />
+      <g fill="#3a4258">{[...Array(40)].map((_, i) => <circle key={i} cx={8 + i * 8} cy={98 - Math.sin(i / 40 * Math.PI) * 26 + (i % 3)} r="2.6" fill={['#1f5fbf', '#0b8a3e', '#ffd02a', '#d6213b', '#ffffff'][i % 5]} />)}</g>
+      <ellipse cx="160" cy="175" rx="190" ry="70" fill="#3f8a2c" />
+      <ellipse cx="160" cy="175" rx="190" ry="70" fill="none" stroke="#4b9c34" strokeWidth="14" strokeDasharray="20 20" opacity=".5" />
+      <path d="M150 130 L170 130 L186 200 L134 200Z" fill="#d1bf8f" />
+      <g stroke="#f2ead8" strokeWidth="2.4"><path d="M156 132 V146 M160 132 V146 M164 132 V146" /></g>
+      <g className="float">
+        <g transform="translate(118 120)">
+          <circle cx="0" cy="-30" r="7" fill="#123a7a" />
+          <rect x="-7" y="-23" width="14" height="24" rx="5" fill="#1f5fbf" />
+          <rect x="-6" y="1" width="5" height="22" fill="#f6f6f2" /><rect x="1" y="1" width="5" height="22" fill="#f6f6f2" />
+          <path d="M6 -14 L36 -40" stroke="#1a1a1a" strokeWidth="3" strokeLinecap="round" />
+          <path d="M34 -38 L52 -62" stroke="#e6cf98" strokeWidth="8" strokeLinecap="round" />
+        </g>
+      </g>
+      <circle cx="220" cy="70" r="5" fill="#ffffff" />
+      <path d="M176 78 Q198 68 216 70" stroke="#ffffff" strokeOpacity=".5" strokeWidth="2" fill="none" />
+      <text x="234" y="60" fill="#ffd23f" fontSize="22" fontWeight="900" fontFamily="Baloo 2, sans-serif">SIX!</text>
+    </svg>
+  );
+}
+
 export const ART = {
+  'cricket-legends': CricketArt,
   'ashen-blade': BladeArt,
   'balloon-pop': BalloonArt,
   'shape-match': ShapeArt,

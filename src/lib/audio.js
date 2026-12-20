@@ -27,6 +27,8 @@ if (typeof window !== 'undefined') {
 }
 
 export function isMuted() { return muted; }
+// Raw access for modules that build their own audio graphs (e.g. crowd noise).
+export function audioCtx() { const c = ac(); return c ? { ctx: c, master } : null; }
 export function setMuted(m) {
   muted = m;
   try { localStorage.setItem('arcade:muted', m ? '1' : '0'); } catch { /* ignore */ }
