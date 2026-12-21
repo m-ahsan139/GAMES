@@ -57,11 +57,15 @@ export function createCricketScene(host, cb) {
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
+  let portrait = false;
+  let zoom = null; // telephoto field of view for the batting camera, or null for the normal lens
+  function targetFov() { return zoom ?? (portrait ? 66 : 50); }
   function resize() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1;
     renderer.setSize(w, h); composer.setSize(w, h);
     camera.aspect = w / h;
-    camera.fov = w / h < 0.9 ? 66 : 50;
+    portrait = w / h < 0.9;
+    camera.fov = targetFov();
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize);
@@ -189,7 +193,7 @@ export function createCricketScene(host, cb) {
   let result = null;       // { out, vis, timingLabel }
   let post = null;         // ball after contact
   let runAnim = null;
-  let camMode = 'wide', camPos = new THREE.Vector3(0, 40, -90), camLook = new THREE.Vector3(0, 0, 0);
+  let camMode = 'wide', camPos = new THREE.Vector3(0, 40, 90), camLook = new THREE.Vector3(0, 0, 0);
   let aim = { type: null, x: -0.18, z: -4.6 };
   let simulating = false;
   let dirHeld = 0;
@@ -885,25 +889,36 @@ export function createCricketScene(host, cb) {
   }
 
   function updateCamera(dt) {
+    // Every match camera sits at the bowler's end and looks down the pitch at the batter.
     let pos, look;
+    zoom = null;
     if (camMode === 'bat') {
-      pos = new THREE.Vector3(0.15, 2.75, -17.2); look = new THREE.Vector3(0, 0.75, 3);
+      // broadcast view: high behind the bowler's arm on a long lens, tightening on the batter once the ball is bowled
+      const live = st === 'flight' || st === 'post';
+      pos = new THREE.Vector3(0.1, 9, 40);
+      look = new THREE.Vector3(0, 0.6, portrait ? (live ? -4.5 : -1.5) : (live ? -6.5 : -3));
+      zoom = portrait ? (live ? 12.5 : 16) : (live ? 10.5 : 14);
     } else if (camMode === 'bowl') {
       pos = new THREE.Vector3(0.6, 4.8, 23); look = new THREE.Vector3(0, 0.2, -6);
     } else if (camMode === 'follow') {
+      // stay on the bowler's side of the ball, backing away (and rising over the stand) when it is hit straight
       const bp = ball.position;
       const far = Math.hypot(bp.x, bp.z - BAT_Z);
-      pos = new THREE.Vector3(bp.x * 0.35, 14 + far * 0.25, BAT_Z - 22 - far * 0.15);
+      const z = THREE.MathUtils.clamp(bp.z + 30 + far * 0.1, 0, 100);
+      pos = new THREE.Vector3(bp.x * 0.35, 13 + far * 0.22 + bp.y * 0.8 + Math.max(0, z - 64) * 0.9, z);
       look = bp.clone();
       if (post?.vis?.six && bp.y < 1 && post.phase === 'dead') look.y = 8;
+      look.z = Math.min(look.z, z - 8);
     } else {
-      pos = new THREE.Vector3(0, 40, -90); look = new THREE.Vector3(0, 0, 0);
+      pos = new THREE.Vector3(0, 40, 90); look = new THREE.Vector3(0, 0, 0);
     }
     const k = camMode === 'follow' ? 4 : 3;
     camPos.set(damp(camPos.x, pos.x, k, dt), damp(camPos.y, pos.y, k, dt), damp(camPos.z, pos.z, k, dt));
     camLook.set(damp(camLook.x, look.x, k * 1.6, dt), damp(camLook.y, look.y, k * 1.6, dt), damp(camLook.z, look.z, k * 1.6, dt));
     camera.position.copy(camPos);
     camera.lookAt(camLook);
+    const fov = damp(camera.fov, targetFov(), 4, dt);
+    if (Math.abs(fov - camera.fov) > 0.001) { camera.fov = fov; camera.updateProjectionMatrix(); }
     if (st === 'between' && camMode === 'follow' && stT > 0.4) camMode = userBats ? 'bat' : 'bowl';
   }
 
@@ -916,7 +931,7 @@ export function createCricketScene(host, cb) {
     if (keys[c]) return;
     keys[c] = true;
     if (userBats) {
-      dirHeld = keys.ArrowLeft || keys.KeyA ? 1 : keys.ArrowRight || keys.KeyD ? -1 : 0;
+      dirHeld = keys.ArrowLeft || keys.KeyA ? -1 : keys.ArrowRight || keys.KeyD ? 1 : 0; // seen from the bowler's end: off is left, leg is right
       if (c === 'Space' || c === 'KeyJ') playShot('ground');
       if (c === 'ArrowUp' || c === 'KeyW' || c === 'KeyK') playShot('loft');
       if (c === 'ArrowDown' || c === 'KeyS' || c === 'KeyL') playShot('defend');
@@ -926,7 +941,7 @@ export function createCricketScene(host, cb) {
   }
   function ku(e) {
     keys[e.code] = false;
-    if (userBats) dirHeld = keys.ArrowLeft || keys.KeyA ? 1 : keys.ArrowRight || keys.KeyD ? -1 : 0;
+    if (userBats) dirHeld = keys.ArrowLeft || keys.KeyA ? -1 : keys.ArrowRight || keys.KeyD ? 1 : 0; // seen from the bowler's end: off is left, leg is right
   }
   window.addEventListener('keydown', kd);
   window.addEventListener('keyup', ku);
@@ -985,7 +1000,7 @@ export function createCricketScene(host, cb) {
       const tw = m.teams[toss.winner].name;
       say(`${tw} won the toss and chose to ${toss.choice} first.`, true);
       setupFigures();
-      camPos.set(0, 30, -60);
+      camPos.set(0, 30, 60);
       nextBall();
       return toss;
     },

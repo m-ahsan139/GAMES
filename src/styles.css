@@ -408,6 +408,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ck-toast { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); z-index: 3; pointer-events: none; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 96px); color: #fff; -webkit-text-stroke: 5px #0b3d22; paint-order: stroke fill; text-shadow: 0 8px 30px rgba(0,0,0,.5); animation: toast 1.5s both; white-space: nowrap; }
 .ck-timing { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); z-index: 3; pointer-events: none; font-weight: 800; font-size: 20px; padding: 4px 14px; border-radius: 999px; background: rgba(0,0,0,.6); animation: toast 1.2s both; }
 .ck-timing.t-perfect { color: #7dff8a; } .ck-timing.t-good { color: #c8ff7d; } .ck-timing.t-early, .ck-timing.t-late { color: #ffd23f; } .ck-timing.t-very, .ck-timing.t-missed, .ck-timing.t-edged, .ck-timing.t-skied { color: #ff6a5a; }
+/* phone held sideways: split the batting buttons to the corners so the pitch stays clear */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ck-batctl { flex-direction: row; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+  .ck-batctl > * { pointer-events: auto; }
+  .ck-batctl .ck-shots button { width: 78px; height: 50px; font-size: 12px; }
+  .ck-batctl .ck-shots button.main { width: 92px; }
+  .ck-comm { bottom: 62px; max-width: 32vw; }
+}
 .ck-picklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin: 10px 0; }
 .ck-picklist button { text-align: left; border: 2px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 10px; }
 .ck-picklist button.sug { border-color: #3fd07a; }

@@ -38,9 +38,9 @@ function Controls({ touch }) {
     <div className="ck-rules">
       <h3>Batting</h3>
       {touch ? (
-        <p>Choose a direction (<b>LEG</b>, <b>STRAIGHT</b> or <b>OFF</b>), then tap <b>DRIVE</b>, <b>LOFT</b> or <b>DEFEND</b> just before the ball reaches you.</p>
+        <p>Choose a direction (<b>OFF</b>, <b>STRAIGHT</b> or <b>LEG</b>), then tap <b>DRIVE</b>, <b>LOFT</b> or <b>DEFEND</b> just before the ball reaches you.</p>
       ) : (
-        <p>Hold <kbd>←</kbd> for the leg side or <kbd>→</kbd> for the off side, or neither for straight. Then press <kbd>Space</kbd> to drive along the ground, <kbd>↑</kbd> to loft it in the air, or <kbd>↓</kbd> to defend. Press just before the ball reaches the bat.</p>
+        <p>You watch from the bowler’s end. Hold <kbd>←</kbd> for the off side or <kbd>→</kbd> for the leg side, or neither for straight. Then press <kbd>Space</kbd> to drive along the ground, <kbd>↑</kbd> to loft it in the air, or <kbd>↓</kbd> to defend. Press just before the ball reaches the bat.</p>
       )}
       <p>The white ring shows where the ball bounced. A full ball (near your feet) suits drives, a short ball (bouncing early) suits pulls to the leg side, and a ball wide outside off suits off-side shots. Lofted shots score 6s but can be caught, and yorkers are very hard to loft. Leave a ball that's going wide and it's just a dot ball, but leave one that's hitting the stumps and you're out.</p>
       <h3>Bowling</h3>
@@ -307,9 +307,9 @@ export default function Cricket() {
               {touch ? (
                 <>
                   <div className="ck-dirs">
-                    <button className={dir === 1 ? 'sel' : ''} onPointerDown={() => setShotDir(1)}>◀ LEG</button>
+                    <button className={dir === -1 ? 'sel' : ''} onPointerDown={() => setShotDir(-1)}>◀ OFF</button>
                     <button className={dir === 0 ? 'sel' : ''} onPointerDown={() => setShotDir(0)}>STRAIGHT</button>
-                    <button className={dir === -1 ? 'sel' : ''} onPointerDown={() => setShotDir(-1)}>OFF ▶</button>
+                    <button className={dir === 1 ? 'sel' : ''} onPointerDown={() => setShotDir(1)}>LEG ▶</button>
                   </div>
                   <div className="ck-shots">
                     <button onPointerDown={(e) => { e.preventDefault(); sceneRef.current.playShot('defend'); }}>DEFEND</button>
@@ -318,7 +318,7 @@ export default function Cricket() {
                   </div>
                 </>
               ) : (
-                <div className="ck-hint"><kbd>←</kbd> leg · <kbd>→</kbd> off · <kbd>Space</kbd> drive · <kbd>↑</kbd> loft · <kbd>↓</kbd> defend</div>
+                <div className="ck-hint"><kbd>←</kbd> off · <kbd>→</kbd> leg · <kbd>Space</kbd> drive · <kbd>↑</kbd> loft · <kbd>↓</kbd> defend</div>
               )}
             </div>
           )}
